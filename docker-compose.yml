@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  housing-api:
+    build: .
+    ports:
+      - "8080:8000"
+    environment:
+      - PYTHONPATH=/app
+    volumes:
+      - ./model:/app/model
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: '1.0'
+        reservations:
+          memory: 512M
+          cpus: '0.5' 
